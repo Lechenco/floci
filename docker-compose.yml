@@ -2,6 +2,7 @@
 services:
   floci:
     image: floci/floci:latest
+    restart: unless-stopped
     ports:
       - "4566:4566"
     volumes:
@@ -9,3 +10,4 @@ services:
     environment:
       - FLOCI_STORAGE_MODE=hybrid
       - FLOCI_STORAGE_PERSISTENT_PATH=/app/data
+      - FLOCI_STORAGE_SERVICES_DYNAMODB_MODE=persistent
