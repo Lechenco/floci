@@ -8,6 +8,9 @@ services:
     volumes:
       - ./data:/app/data
     environment:
-      - FLOCI_STORAGE_MODE=hybrid
+      - FLOCI_STORAGE_MODE=persistent
       - FLOCI_STORAGE_PERSISTENT_PATH=/app/data
       - FLOCI_STORAGE_SERVICES_DYNAMODB_MODE=persistent
+
+volumes:
+  floci-data:
